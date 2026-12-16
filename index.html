@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Derek S. Spalla, Ed.S. — Neuro-Inclusive Education &amp; Research</title>
+  <meta name="description" content="Academic homepage and CV of Derek S. Spalla, Ed.S. — Educator, Instructional Coach, and prospective salaried PhD candidate in the Netherlands focusing on neuro-inclusive educator training, Universal Design for Learning (UDL), and executive function scaffolding.">
+
+  <!-- Optional Google Fonts (gracefully falls back to Georgia / system sans-serif if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       COLOR PALETTE & DESIGN TOKENS (Matched to European Academic CV)
+       ========================================================================= */
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122643;
+      --teal: #2E6277;
+      --teal-soft: #EBF3F6;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --radius: 6px;
+      --max-width: 920px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* =========================================================================
+       TOP ACCENT BAR & NAVIGATION
+       ========================================================================= */
+    .top-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 100%);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .nav-cv-link {
+      padding: 0.38rem 0.85rem;
+      border: 1px solid var(--navy);
+      border-radius: var(--radius);
+      color: var(--navy) !important;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .nav-cv-link:hover {
+      background-color: var(--navy);
+      color: #FFFFFF !important;
+    }
+
+    /* =========================================================================
+       HEADER / ACADEMIC HERO
+       ========================================================================= */
+    header.hero {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin: 0 0 0.65rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 0 1.4rem;
+      line-height: 1.55;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       MAIN CONTENT SECTIONS
+       ========================================================================= */
+    main {
+      padding: 2.75rem 0 3.5rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 80px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+    }
+
+    /* About / Research Statement */
+    .bio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem 1.85rem;
+    }
+
+    .bio-card p {
+      margin: 0 0 1rem;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .bio-card p:last-of-type {
+      margin-bottom: 1.25rem;
+    }
+
+    .interests-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tag-list li {
+      background-color: var(--teal-soft);
+      color: var(--navy);
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid #D3E4EB;
+    }
+
+    /* Research & Evaluation Grid */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .research-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .research-card.accent-teal {
+      border-left-color: var(--teal);
+    }
+
+    .research-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    .research-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 0.5rem;
+      line-height: 1.3;
+    }
+
+    .research-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+
+    /* Two-Column Credentials & Applied Trajectory */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.6rem;
+    }
+
+    .panel h3 {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 0 0 1.1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .entry {
+      margin-bottom: 1.15rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .entry-date {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    .entry-org {
+      font-size: 0.88rem;
+      color: var(--teal);
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .entry-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 1.9rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-text h2 {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+      color: #FFFFFF;
+    }
+
+    .contact-text p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 0.93rem;
+      max-width: 540px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 220px;
+    }
+
+    .btn-light {
+      background-color: #FFFFFF;
+      color: var(--navy);
+      border-color: #FFFFFF;
+    }
+
+    .btn-light:hover {
+      background-color: var(--teal-soft);
+      color: var(--navy-dark);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-card);
+      padding: 1.4rem 0;
+      font-size: 0.84rem;
+      color: var(--text-light);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--navy);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 768px) {
+      header.hero {
+        padding: 2.5rem 0 2.25rem;
+      }
+
+      .nav-links {
+        gap: 0.85rem;
+        font-size: 0.84rem;
+      }
+
+      .nav-links .hide-mobile {
+        display: none;
+      }
+
+      .research-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .bio-card,
+      .panel,
+      .contact-card {
+        padding: 1.35rem;
+      }
+
+      .contact-actions {
+        width: 100%;
+      }
+    }
+
+    /* =========================================================================
+       CLEAN PRINT STYLES
+       ========================================================================= */
+    @media print {
+      .top-bar, nav, .cta-row, .contact-actions {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF;
+      }
+      header.hero, .bio-card, .research-card, .panel {
+        border: none;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .contact-card {
+        background: #FFFFFF;
+        color: var(--text-main);
+        border: 1px solid var(--border-strong);
+      }
+      .contact-text h2, .contact-text p {
+        color: var(--text-main);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       NAVIGATION
+       ========================================================================= -->
+  <nav aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">Derek S. Spalla, Ed.S.</a>
+      <ul class="nav-links">
+        <li class="hide-mobile"><a href="#about">Research Focus</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#credentials">Background</a></li>
+        <li class="hide-mobile"><a href="#contact">Contact</a></li>
+        <!-- TIP: Place Derek_Spalla_European_Academic_CV.pdf in the same folder as index.html -->
+        <li><a href="./Derek_Spalla_European_Academic_CV.pdf" class="nav-cv-link" target="_blank" rel="noopener">CV (PDF)</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       HERO / ACADEMIC PROFILE HEADER
+       ========================================================================= -->
+  <header id="top" class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Prospective PhD Candidate &middot; The Netherlands (2027)</p>
+      <h1>Derek S. Spalla, Ed.S.</h1>
+      <p class="hero-subtitle">
+        Educator, certified instructional coach, and enterprise training leader researching
+        <strong>neuro-inclusive educator training</strong>, <strong>Universal Design for Learning (UDL)</strong>,
+        and <strong>executive function scaffolding</strong> across K–12, higher education, and adult learning environments.
+      </p>
+
+      <div class="meta-row">
+        <span class="meta-item"><span class="meta-dot"></span>M.Ed. Inclusive Education (University Scholar) &middot; Ed.S. Educational Leadership</span>
+        <span class="meta-item"><span class="meta-dot"></span>Canadian Citizen (Dutch MVV Entry-Visa Exempt)</span>
+        <span class="meta-item"><span class="meta-dot"></span><a href="mailto:derek@derekspalla.com">derek@derekspalla.com</a></span>
+      </div>
+
+      <div class="cta-row">
+        <!-- TIP: Upload Derek_Spalla_European_Academic_CV.pdf alongside index.html (or replace href with a direct PDF URL) -->
+        <a href="./Derek_Spalla_European_Academic_CV.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download Academic CV (PDF)
+        </a>
+
+        <a href="mailto:derek@derekspalla.com?subject=PhD%20Inquiry%20%E2%80%94%20Derek%20Spalla" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          derek@derekspalla.com
+        </a>
+
+        <!-- OPTIONAL: Once you register your free ORCID iD at https://orcid.org, uncomment the block below and replace the URL -->
+        <!--
+        <a href="https://orcid.org/0000-0000-0000-0000" class="btn btn-secondary" target="_blank" rel="noopener">
+          ORCID Profile
+        </a>
+        -->
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- =====================================================================
+           SECTION 1: RESEARCH FOCUS & BIO
+           ===================================================================== -->
+      <section id="about" aria-labelledby="about-heading">
+        <div class="section-header">
+          <h2 id="about-heading">Research Focus &amp; Profile</h2>
+          <span class="section-tag">Academic Statement</span>
+        </div>
+
+        <div class="bio-card">
+          <p>
+            My work sits at the intersection of <strong>inclusive pedagogy, educator professionalization, and neurodiversity</strong>.
+            Holding three degrees in education—including an M.Ed. in Inclusive Education (named University Scholar) and an Ed.S.
+            in Educational Leadership (3.95 cumulative graduate GPA) from Kennesaw State University—I combine formal empirical research
+            training with more than two decades of applied practice across K–12 special and inclusive education, regional early-childhood
+            educator coaching, post-secondary executive function support, and multimodal adult learning design.
+          </p>
+          <p>
+            I am seeking a salaried <strong>PhD position in the Netherlands (2027)</strong> examining how pre-service and in-service
+            educators can be practically equipped—through evidence-based professional development, Universal Design for Learning (UDL),
+            and high-fidelity implementation frameworks—to reduce cognitive friction and support autonomy for neurodivergent learners.
+            As a Canadian citizen with Dutch family roots and prior experience collaborating with Dutch ed-tech founders, I am ready
+            to relocate to the Netherlands as soon as a strong research fit opens.
+          </p>
+
+          <div class="interests-label">Primary Research Themes</div>
+          <ul class="tag-list">
+            <li>Neuro-Inclusive Educator Training</li>
+            <li>Universal Design for Learning (UDL)</li>
+            <li>Executive Function Scaffolding</li>
+            <li>Implementation Fidelity (RTI / School-Based)</li>
+            <li>Autonomy-Supportive Pedagogy</li>
+            <li>Multimodal &amp; Digital Learning Design</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 2: SELECTED RESEARCH & APPLIED EVALUATION
+           ===================================================================== -->
+      <section id="research" aria-labelledby="research-heading">
+        <div class="section-header">
+          <h2 id="research-heading">Selected Research &amp; Applied Evaluation</h2>
+          <span class="section-tag">Empirical &amp; Field Work</span>
+        </div>
+
+        <div class="research-grid">
+          <article class="research-card">
+            <div class="research-meta">IRB-Approved Field Study &middot; Presented at GERA</div>
+            <h3>Response-to-Intervention (RTI) Implementation Fidelity</h3>
+            <p>
+              Designed and conducted an IRB-approved empirical field study at Kennesaw State University evaluating
+              how K–12 educators implement multi-tiered Response-to-Intervention frameworks in practice, identifying
+              fidelity barriers between policy design and daily classroom execution.
+            </p>
+          </article>
+
+          <article class="research-card accent-teal">
+            <div class="research-meta">IRB-Approved Survey Study &middot; GATESOL &amp; KSU/GADOE</div>
+            <h3>Teacher Perceptions of Inclusive Instructional Delivery</h3>
+            <p>
+              Investigated ESOL and classroom teacher perceptions of inclusive instructional delivery models through
+              an IRB-approved survey design, presenting findings at the Georgia TESOL (GATESOL) conference and the
+              joint KSU/Georgia Department of Education TESOL conference.
+            </p>
+          </article>
+
+          <article class="research-card accent-teal">
+            <div class="research-meta">Applied Organizational Evaluation &middot; 2026</div>
+            <h3>Multi-Source Training Needs Analysis</h3>
+            <p>
+              Led a triangulated evaluation combining subject-matter-expert interviews, live workflow observations,
+              and quality-defect pattern data across three industrial facilities to separate training-solvable
+              competency gaps from systemic environmental root causes.
+            </p>
+          </article>
+
+          <article class="research-card">
+            <div class="research-meta">Applied Intervention &middot; Higher Education &amp; Adult Cohorts</div>
+            <h3>Neuro-Affirming UDL &amp; Executive Function Scaffolding</h3>
+            <p>
+              Delivered full-semester UDL and executive function interventions for ADHD and AuADHD college students—pairing
+              academic scaffolding with parent communication protocols designed to reduce conflict and support autonomy—and
+              assisted across two 13-week adult ADHD executive-function cohorts with ADHD reWired.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 3: EDUCATION & APPLIED TRAJECTORY
+           ===================================================================== -->
+      <section id="credentials" aria-labelledby="credentials-heading">
+        <div class="section-header">
+          <h2 id="credentials-heading">Academic Credentials &amp; Applied Experience</h2>
+          <span class="section-tag">Background Snapshot</span>
+        </div>
+
+        <div class="two-col">
+          <!-- Left Column: Education & Certifications -->
+          <div class="panel">
+            <h3>Education &amp; Certifications</h3>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Ed.S. in Educational Leadership</span>
+                <span class="entry-date">2013</span>
+              </div>
+              <div class="entry-org">Kennesaw State University</div>
+              <p class="entry-desc">3.95 cumulative graduate GPA. Focused on instructional leadership, systems fidelity, and applied school-based research.</p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">M.Ed. in Inclusive Education (TESOL)</span>
+                <span class="entry-date">2012</span>
+              </div>
+              <div class="entry-org">Kennesaw State University</div>
+              <p class="entry-desc">Named <strong>M.Ed. University Scholar</strong>. Completed IRB-approved research on inclusive instructional models.</p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Instructional Coaching Certification</span>
+                <span class="entry-date">Certified</span>
+              </div>
+              <div class="entry-org">University of Florida &mdash; Lastinger Center for Learning</div>
+              <p class="entry-desc">Job-embedded educator coaching methodology focused on adult learning transfer and classroom implementation support.</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Applied Practice Trajectory -->
+          <div class="panel">
+            <h3>Applied Practice Trajectory</h3>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Training Manager</span>
+                <span class="entry-date">2026 &ndash; Present</span>
+              </div>
+              <div class="entry-org">Eastern Shipbuilding Group</div>
+              <p class="entry-desc">Architecting registered apprenticeship competency frameworks, Articulate 360 digital learning modules, and materially equivalent multimodal adult training across three facilities.</p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Neuro-Affirming Executive Function Coach</span>
+                <span class="entry-date">Post-Secondary &amp; Adult</span>
+              </div>
+              <div class="entry-org">College Interventions &amp; ADHD reWired Cohorts</div>
+              <p class="entry-desc">Full-semester executive function and UDL interventions for ADHD/AuADHD undergraduates, caregiver communication alignment, and adult cohort facilitation.</p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">Regional Instructional Coach &amp; Educator PD</span>
+                <span class="entry-date">Early Childhood</span>
+              </div>
+              <div class="entry-org">Early Learning &amp; Educator Professional Development</div>
+              <p class="entry-desc">Coached early-childhood educators across regional sites using UF Lastinger Center frameworks to strengthen inclusive classroom practices.</p>
+            </div>
+
+            <div class="entry">
+              <div class="entry-top">
+                <span class="entry-title">K–12 Special &amp; Inclusive Educator</span>
+                <span class="entry-date">K–12 Practice</span>
+              </div>
+              <div class="entry-org">Public Education (Including Haw Creek Elementary)</div>
+              <p class="entry-desc">Taught inclusive and special education classrooms across K–12 settings and designed a non-exclusionary behavioral intervention alternative to suspension.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 4: CONTACT CALLOUT
+           ===================================================================== -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <div class="contact-card">
+          <div class="contact-text">
+            <h2 id="contact-heading">Connect Regarding 2027 PhD Opportunities</h2>
+            <p>
+              I welcome conversations with Dutch research groups, principal investigators, and collaborators
+              working on inclusive education, teacher professionalization, UDL, or neurodiversity across the lifespan.
+              Full academic transcripts, conference materials, and references are available upon request.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:derek@derekspalla.com?subject=PhD%20Opportunity%20%E2%80%94%20Derek%20Spalla" class="btn btn-light">
+              Email derek@derekspalla.com
+            </a>
+            <a href="./Derek_Spalla_European_Academic_CV.pdf" class="btn btn-outline-light" target="_blank" rel="noopener">
+              View / Download CV (PDF)
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026&ndash;2027 Derek S. Spalla, Ed.S. &middot; Academic Homepage</span>
+      <div class="footer-links">
+        <a href="mailto:derek@derekspalla.com">derek@derekspalla.com</a>
+        <a href="./Derek_Spalla_European_Academic_CV.pdf" target="_blank" rel="noopener">Academic CV (PDF)</a>
+        <!-- OPTIONAL: Uncomment after creating your ORCID profile -->
+        <!-- <a href="https://orcid.org/0000-0000-0000-0000" target="_blank" rel="noopener">ORCID</a> -->
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
